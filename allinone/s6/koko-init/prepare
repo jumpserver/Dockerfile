@@ -1,0 +1,14 @@
+#!/command/with-contenv sh
+set -eu
+
+if [ -n "${TZ:-}" ] && [ -e "/usr/share/zoneinfo/$TZ" ]; then
+    ln -sf "/usr/share/zoneinfo/$TZ" /etc/localtime
+fi
+chmod 700 /opt/koko
+mkdir -p /opt/koko/data/logs/guacd
+cd /opt/koko
+if [ ! -f server.key ]; then
+    openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+        -keyout server.key -out server.crt \
+        -subj '/C=CN/ST=Beijing/L=Beijing/O=JumpServer/OU=JumpServer/CN=JumpServer'
+fi

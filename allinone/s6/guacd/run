@@ -1,0 +1,11 @@
+#!/command/with-contenv sh
+set -eu
+case ${LOG_LEVEL:-ERROR} in
+    DEBUG) level=debug ;;
+    INFO) level=info ;;
+    WARN) level=warning ;;
+    *) level=error ;;
+esac
+export LD_LIBRARY_PATH="/opt/guacamole/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec 2>&1
+exec /opt/guacamole/sbin/guacd -b 127.0.0.1 -L "$level" -f
