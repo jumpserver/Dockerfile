@@ -1,1 +1,1 @@
-/opt/koko/container-init
+/etc/s6-overlay/s6-rc.d/koko-init/prepare

@@ -19,7 +19,7 @@ Build and runtime files for the JumpServer all-in-one deployment. Core, Web and 
 | PostgreSQL | Bundled database, swappable for an external MySQL/PostgreSQL | `5432` |
 | Redis | Bundled cache, swappable for an external Redis | `6379` |
 
-s6-overlay supervises the services. With local storage it starts PostgreSQL and Redis first. The migration runs before Core starts. Once Core responds to its health check, KoKo initializes its services and Web starts.
+The all-in-one image pins s6-overlay 3.2.2.0 and defines its services in `allinone/s6/`. With local storage it starts PostgreSQL and Redis first. The migration runs before Core starts. Once Core responds to its health check, KoKo initializes its services and Web starts.
 
 ## Prerequisites
 
@@ -220,7 +220,7 @@ cd allinone
 # Build another version; jumpserver/*:<version>-ce must exist
 ./build.sh <version>
 
-# Check startup, shutdown and volume reuse for the built image
+# Test startup, shutdown, volume reuse and external storage (postgres:17-alpine and redis:7-alpine)
 ./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 

@@ -87,7 +87,6 @@ all-in-one 映像內整合以下服務：
 │   ├── Dockerfile
 │   ├── entrypoint.sh
 │   ├── s6/
-│   ├── web-run
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   ├── build.sh

@@ -46,8 +46,18 @@ if [[ -f /opt/jumpserver/config.yml ]]; then
 fi
 rm -f /opt/jumpserver/tmp/*.pid
 
-# s6-rc compiles the graph at /init. Only add the local daemons when selected.
-deps=/etc/s6-overlay/s6-rc.d/storage-ready/dependencies.d
+# /init compiles the selected services on every start.
+services=/etc/s6-overlay/s6-rc.d
+case ${KAEL_ENABLED:-1} in
+    1|true)
+        [[ -w /opt/kael/data ]] || { echo "Kael data directory is not writable" >&2; exit 1; }
+        touch "$services/user/contents.d/kael"
+        ;;
+    0|false) rm -f "$services/user/contents.d/kael" ;;
+    *) echo "Invalid KAEL_ENABLED: $KAEL_ENABLED" >&2; exit 1 ;;
+esac
+
+deps=$services/storage-ready/dependencies.d
 if [[ $DB_HOST == 127.0.0.1 && $DB_ENGINE == postgresql ]]; then
     read -r PG_VERSION PG_CLUSTER _ _ _ PG_DATA_DIR _ < <(pg_lsclusters --no-header)
     export PG_VERSION PG_CLUSTER PG_DATA_DIR

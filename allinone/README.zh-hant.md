@@ -19,7 +19,7 @@ JumpServer all-in-one 部署方式的映像構建與執行檔案。單個容器�
 | PostgreSQL | 內建資料庫，支援切換為外接 MySQL/PostgreSQL | `5432` |
 | Redis | 內建快取，支援切換為外接 Redis | `6379` |
 
-s6-overlay 管理容器程序。使用內建儲存時，先啟動 PostgreSQL 和 Redis；資料庫遷移成功後啟動 Core。Core 通過健康檢查後，KoKo 初始化元件，Web 開始提供服務。
+all-in-one 映像固定使用 s6-overlay 3.2.2.0，服務和啟動依賴定義在 `allinone/s6/`。使用內建儲存時，先啟動 PostgreSQL 和 Redis；資料庫遷移成功後啟動 Core。Core 通過健康檢查後，KoKo 初始化元件，Web 開始提供服務。
 
 ## 前置條件
 
@@ -222,7 +222,7 @@ cd allinone
 # 指定版本，需確保 jumpserver/*:<version>-ce 標籤存在
 ./build.sh <version>
 
-# 檢查構建映像的啟動、停機和資料卷複用
+# 測試啟動、停機、資料卷複用和外部儲存（使用 postgres:17-alpine 和 redis:7-alpine）
 ./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 

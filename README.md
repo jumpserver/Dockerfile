@@ -87,7 +87,6 @@ The all-in-one image bundles the following services:
 │   ├── Dockerfile
 │   ├── entrypoint.sh
 │   ├── s6/
-│   ├── web-run
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   ├── build.sh

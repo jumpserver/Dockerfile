@@ -19,7 +19,7 @@ JumpServer all-in-one 部署方式的镜像构建与运行文件。单个容器�
 | PostgreSQL | 内置数据库，支持切换为外置 MySQL/PostgreSQL | `5432` |
 | Redis | 内置缓存，支持切换为外置 Redis | `6379` |
 
-s6-overlay 管理容器进程。使用内置存储时，先启动 PostgreSQL 和 Redis；数据库迁移成功后启动 Core。Core 通过健康检查后，KoKo 初始化组件，Web 开始提供服务。
+all-in-one 镜像固定使用 s6-overlay 3.2.2.0，服务和启动依赖定义在 `allinone/s6/`。使用内置存储时，先启动 PostgreSQL 和 Redis；数据库迁移成功后启动 Core。Core 通过健康检查后，KoKo 初始化组件，Web 开始提供服务。
 
 ## 前置条件
 
@@ -222,7 +222,7 @@ cd allinone
 # 指定版本，需确保 jumpserver/*:<version>-ce 标签存在
 ./build.sh <version>
 
-# 检查构建镜像的启动、停机和数据卷复用
+# 测试启动、停机、数据卷复用和外置存储（使用 postgres:17-alpine 和 redis:7-alpine）
 ./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 

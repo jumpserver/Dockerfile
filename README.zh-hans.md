@@ -87,7 +87,6 @@ all-in-one 镜像内集成以下服务：
 │   ├── Dockerfile
 │   ├── entrypoint.sh
 │   ├── s6/
-│   ├── web-run
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   ├── build.sh

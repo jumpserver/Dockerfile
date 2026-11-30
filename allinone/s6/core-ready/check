@@ -1,0 +1,4 @@
+#!/command/with-contenv sh
+set -eu
+echo "Waiting for Core at ${CORE_HOST%/}/api/health/"
+until check "${CORE_HOST%/}/api/health/"; do sleep 2; done

@@ -31,22 +31,33 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push Image
+      - name: Build image
         uses: docker/build-push-action@v5
         with:
           context: ./allinone
           file: ./allinone/Dockerfile
           platforms: linux/amd64
-          push: true
+          tags: jms_all:smoke
+          outputs: type=oci,tar=false,dest=${{ runner.temp }}/allinone
           build-args: |
             version=${{ env.version }}-ce
-          tags: |
-            ${{ github.repository_owner }}/jms_${{ matrix.component }}:${{ env.version }}
-            ${{ github.repository_owner }}/jms_${{ matrix.component }}:latest
-            ghcr.io/${{ github.repository_owner }}/jms_${{ matrix.component }}:${{ env.version }}
-            ghcr.io/${{ github.repository_owner }}/jms_${{ matrix.component }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Test image
+        run: |
+          skopeo copy "oci:$RUNNER_TEMP/allinone:smoke" docker-daemon:jms_all:smoke
+          ./allinone/tests/smoke.sh jms_all:smoke
+
+      - name: Publish tested image
+        env:
+          IMAGE: ${{ github.repository_owner }}/jms_${{ matrix.component }}
+        run: |
+          for registry in docker.io ghcr.io; do
+            for tag in "$version" latest; do
+              skopeo copy --all --preserve-digests "oci:$RUNNER_TEMP/allinone:smoke" "docker://$registry/$IMAGE:$tag"
+            done
+          done
 
       - name: Create Release
         id: create_release
