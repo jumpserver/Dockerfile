@@ -221,9 +221,6 @@ cd allinone
 
 # 指定版本，需確保 jumpserver/*:<version>-ce 標籤存在
 ./build.sh <version>
-
-# 測試啟動、停機、資料卷複用和外部儲存（使用 postgres:17-alpine 和 redis:7-alpine）
-./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 
 構建基於 `jumpserver/core`、`koko`、`web` 的 `${version}-ce` 映像，最終產物為 `jumpserver/jms_all:<version>`。執行 `demo_run.sh` 可在 `8085` 埠啟動本地構建的映像（預設 `v5.3.0`，可傳入版本號）。 構建 v5.2.x 或更早版本時，先切換到本倉庫對應的發行標籤。

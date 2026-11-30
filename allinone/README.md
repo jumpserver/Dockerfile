@@ -219,9 +219,6 @@ cd allinone
 
 # Build another version; jumpserver/*:<version>-ce must exist
 ./build.sh <version>
-
-# Test startup, shutdown, volume reuse and external storage (postgres:17-alpine and redis:7-alpine)
-./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 
 The build uses the `${version}-ce` tags of `jumpserver/core`, `koko` and `web`, and produces `jumpserver/jms_all:<version>`. Run `demo_run.sh` to start the locally built image on port `8085` (defaults to `v5.3.0`; pass a version to override). For a v5.2.x or earlier build, check out the corresponding Dockerfile release tag.

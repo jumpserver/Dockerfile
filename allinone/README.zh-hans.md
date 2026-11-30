@@ -221,9 +221,6 @@ cd allinone
 
 # 指定版本，需确保 jumpserver/*:<version>-ce 标签存在
 ./build.sh <version>
-
-# 测试启动、停机、数据卷复用和外置存储（使用 postgres:17-alpine 和 redis:7-alpine）
-./tests/smoke.sh jumpserver/jms_all:v5.3.0
 ```
 
 构建基于 `jumpserver/core`、`koko`、`web` 的 `${version}-ce` 镜像，最终产物为 `jumpserver/jms_all:<version>`。运行 `demo_run.sh` 可在 `8085` 端口启动本地构建的镜像（默认 `v5.3.0`，可传入版本号）。 构建 v5.2.x 或更早版本时，先切换到本仓库对应的发布标签。
